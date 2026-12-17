@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
-import type { HistoricalFact } from './HistoricalFact.js';
+import type { Assoc9411DeuBdiSchemeEntry } from './Assoc9411DeuBdiSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SourceSpan {
+export namespace Assoc9411DeuBdiReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'factId'
     | 'governanceStatus'
-    | 'isReachable'
-    | 'retrievedAt'
-    | 'ruleId'
-    | 'sourceUrl'
-    | 'spanId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verbatimText';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly documentedFact: $SingleLinkAccessor<HistoricalFact>;
-    readonly supportedRule: $SingleLinkAccessor<IndustryRule>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411DeuBdiSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,45 +64,45 @@ export namespace SourceSpan {
     /**
      *   property status: active
      *
-     *   display name: 'FactId'
-     */
-    readonly factId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsReachable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isReachable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RootCid'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpanId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly spanId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace SourceSpan {
     /**
      *   property status: active
      *
-     *   display name: 'VerbatimText'
+     *   display name: 'VerifiedAt'
      */
-    readonly verbatimText: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SourceSpan, SourceSpan.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411DeuBdiReceipt, Assoc9411DeuBdiReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SourceSpan.Props = keyof SourceSpan.Props,
-  > = $Osdk.Instance<SourceSpan, OPTIONS, K>;
+    K extends keyof Assoc9411DeuBdiReceipt.Props = keyof Assoc9411DeuBdiReceipt.Props,
+  > = $Osdk.Instance<Assoc9411DeuBdiReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SourceSpan.Props = keyof SourceSpan.Props,
+    K extends keyof Assoc9411DeuBdiReceipt.Props = keyof Assoc9411DeuBdiReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SourceSpan extends $ObjectTypeDefinition {
+export interface Assoc9411DeuBdiReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SourceSpan';
-  primaryKeyApiName: 'spanId';
+  apiName: 'Assoc9411DeuBdiReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SourceSpan.ObjectSet;
-    props: SourceSpan.Props;
-    linksType: SourceSpan.Links;
-    strictProps: SourceSpan.StrictProps;
-    requiredProps: 'spanId';
-    apiName: 'SourceSpan';
-    description: 'A verbatim text span from a source document that supports a specific rule or fact entry.';
-    displayName: 'Source Span';
+    objectSet: Assoc9411DeuBdiReceipt.ObjectSet;
+    props: Assoc9411DeuBdiReceipt.Props;
+    linksType: Assoc9411DeuBdiReceipt.Links;
+    strictProps: Assoc9411DeuBdiReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411DeuBdiReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-DEU-BDI.';
+    displayName: 'ASSOC-9411-DEU-BDI Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface SourceSpan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      documentedFact: $ObjectMetadata.Link<HistoricalFact, false>;
-      supportedRule: $ObjectMetadata.Link<IndustryRule, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411DeuBdiSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'spanId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,45 +199,45 @@ export interface SourceSpan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FactId'
-       */
-      factId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsReachable'
+       *   display name: 'OntologyVerificationState'
        */
-      isReachable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'ReceiptId'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RootCid'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpanId'
+       *   display name: 'SchemeEntryId'
        */
-      spanId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface SourceSpan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerbatimText'
+       *   display name: 'VerifiedAt'
        */
-      verbatimText: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SourceSpan';
+    rid: 'ri.Assoc9411DeuBdiReceipt';
     status: 'ACTIVE';
-    titleProperty: 'spanId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SourceSpan = {
+export const Assoc9411DeuBdiReceipt = {
   type: 'object',
-  apiName: 'SourceSpan',
+  apiName: 'Assoc9411DeuBdiReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'spanId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SourceSpan',
+    rid: 'ri.Assoc9411DeuBdiReceipt',
   },
-} satisfies SourceSpan & { internalDoNotUseMetadata: { rid: string } } as SourceSpan;
+} satisfies Assoc9411DeuBdiReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411DeuBdiReceipt;

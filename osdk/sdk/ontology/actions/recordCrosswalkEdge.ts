@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace promoteRuleToActive {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    effectiveDate: {
-      displayName: 'EffectiveDate';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,46 +53,34 @@ export namespace promoteRuleToActive {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    isCurrentlyActive: {
-      displayName: 'IsCurrentlyActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    memberId: {
-      displayName: 'MemberId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    ruleCategory: {
-      displayName: 'RuleCategory';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ruleId: {
-      displayName: 'RuleId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    ruleTitle: {
-      displayName: 'RuleTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sourceUrl: {
-      displayName: 'SourceUrl';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,12 +98,16 @@ export namespace promoteRuleToActive {
   };
 
   /**
-   * Marks an industry rule as currently in force after governance review.
+   * Record a verified crosswalk edge from ASSOC-9411-DEU-BDI.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly effectiveDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,19 +115,15 @@ export namespace promoteRuleToActive {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCurrentlyActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly memberId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleCategory: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly ruleId: ActionParam.PrimitiveType<'string'>;
-
-    readonly ruleTitle: ActionParam.PrimitiveType<'string'>;
-
-    readonly sourceUrl?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace promoteRuleToActive {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an industry rule as currently in force after governance review.
+     * Record a verified crosswalk edge from ASSOC-9411-DEU-BDI.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: promoteRuleToActive.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<promoteRuleToActive.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Marks an industry rule as currently in force after governance review.
+ * Record a verified crosswalk edge from ASSOC-9411-DEU-BDI.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} effectiveDate
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorId]
- * @param {ActionParam.PrimitiveType<"boolean">} [isCurrentlyActive]
- * @param {ActionParam.PrimitiveType<"string">} [memberId]
- * @param {ActionParam.PrimitiveType<"string">} ruleCategory
- * @param {ActionParam.PrimitiveType<"string">} ruleId
- * @param {ActionParam.PrimitiveType<"string">} ruleTitle
- * @param {ActionParam.PrimitiveType<"string">} [sourceUrl]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface promoteRuleToActive extends ActionDefinition<promoteRuleToActive.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'promoteRuleToActive';
-    description: 'Marks an industry rule as currently in force after governance review.';
-    displayName: 'Promote Rule to Active';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ASSOC-9411-DEU-BDI.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      IndustryRule: {
+      Assoc9411DeuBdiCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: promoteRuleToActive.ParamsDefinition;
-    rid: 'ri.action.promote-rule-to-active';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'promote-rule-to-active';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: promoteRuleToActive.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'promoteRuleToActive';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'promote-rule-to-active';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const promoteRuleToActive: promoteRuleToActive = {
-  apiName: 'promoteRuleToActive',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'promote-rule-to-active',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
